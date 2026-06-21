@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-slate-950: #020617;
+  --font-inter: 'Inter', sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  
+  html, body {
+    @apply text-white font-inter antialiased selection:bg-indigo-500/30 selection:text-white;
+    
+    /* Bulletproof full-website dark gradient: Blue, Purple, Rose */
+    background-color: #05050A; /* Extremely dark base */
+    background-image: 
+      radial-gradient(circle at 0% 0%, rgba(30, 58, 138, 0.4) 0%, transparent 50%),    /* Darker Blue */
+      radial-gradient(circle at 50% 50%, rgba(76, 29, 149, 0.3) 0%, transparent 60%),  /* Darker Purple */
+      radial-gradient(circle at 100% 100%, rgba(159, 18, 57, 0.3) 0%, transparent 60%); /* Darker Rose */
+    background-attachment: fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    cursor: none; /* Disable default cursor globally */
+  }
+  
+  /* Lenis smooth scrolling requires this */
+  html.lenis {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+  
+  /* Fallback for links inside cursor:none to ensure they are clickable */
+  a, button {
+    cursor: none;
+  }
+
+  /* Modal Cursor Fixes */
+  body.hide-custom-cursor,
+  body.hide-custom-cursor a,
+  body.hide-custom-cursor button {
+    cursor: auto !important;
+  }
+  
+  body.hide-custom-cursor .custom-cursor-wrapper {
+    opacity: 0 !important;
+    display: none !important;
+  }
+}
+
+@layer utilities {
+  .text-outline {
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.3);
+    color: transparent;
+  }
+  
+  /* Universal Glass Buttons */
+  .glass-pill {
+    @apply backdrop-blur-md bg-white/10 border border-white/20 transition-all duration-300 hover:scale-105;
+  }
+}
